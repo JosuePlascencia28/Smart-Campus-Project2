@@ -1,0 +1,4 @@
+Library|Student Union
+Library|Business Building
+Student Union|Gym
+Business Building|Gym

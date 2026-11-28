@@ -1,0 +1,43 @@
+Smart Campus Project - Contributions
+
+This file is a submission template, not a substitute for team confirmation.
+The commit history contains three author identities, but the project roster
+and each person's actual ownership/reflection must be confirmed by the team.
+No personal reflections or teammate review are fabricated here.
+
+For each of the three team members, complete:
+
+Name:
+Modules owned:
+Shared work:
+Reflection (3-5 sentences, written by the member; include what they built,
+what they reviewed, and one bug they found and fixed):
+
+Member 1
+--------
+Name:
+Modules owned:
+Shared work:
+Reflection:
+
+Member 2
+--------
+Name:
+Modules owned:
+Shared work:
+Reflection:
+
+Member 3
+--------
+Name:
+Modules owned:
+Shared work:
+Reflection:
+
+Documented teammate code review
+-------------------------------
+Reviewer:
+Author/module reviewed:
+Date:
+Review findings:
+Changes made in response:

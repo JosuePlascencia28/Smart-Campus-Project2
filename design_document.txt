@@ -1,0 +1,50 @@
+Smart Campus Navigation and Facility Analytics - Design
+
+Facility hash table
+-------------------
+HashTable stores facilities in a custom table keyed by normalized facility
+ID. The key is trimmed and uppercased before hashing, storage, and lookup.
+The hash function processes each character using
+
+    hash = (hash * 31 + character) % 101
+
+The table uses separate chaining: each of the 101 buckets is a vector of
+facilities. Buckets can grow, so 101 is an initial bucket count and not a
+maximum number of facilities. A collision is counted when a new, nonduplicate
+key is inserted into a bucket that already contains an entry. Duplicate-key
+attempts are rejected before collision accounting and do not alter the count.
+The testdata/collision fixture demonstrates one collision and one duplicate
+ID rejection.
+
+Campus graph
+------------
+CampusGraph represents buildings as vertices in insertion order. Its
+adjacency list is a vector of neighbor-index vectors. Each accepted undirected
+connection is appended to both endpoints, preserving the order in which
+neighbors were loaded. Display, degree counts, BFS, shortest path, and
+connectivity reporting all use this same representation. BFS marks vertices
+visited when they enter the queue. Shortest path stores predecessor indices;
+the first shortest route found follows neighbor insertion order.
+
+Department tree
+---------------
+DepartmentTree is a general tree. Each node stores its name, a vector of
+children, and a parent pointer used for parent/depth searches. Preorder and
+postorder use recursive traversals; level-order and graph traversals use
+queues. The tree owns its nodes, releases them in its destructor, and disables
+copying to prevent double deletion.
+
+Modules
+-------
+src/main.cpp coordinates loading and menu input. HashTable handles facilities
+and their ID/name/category operations. CampusGraph handles buildings and
+walkways. DepartmentTree handles the academic hierarchy and its traversals.
+Headers under include/ expose the class interfaces.
+
+Reports
+-------
+The category report groups case-insensitive category names, retains the
+spelling of the first accepted record, and calculates percentages from the
+accepted facilities. The graph connectivity report calculates edge totals,
+all buildings tied for highest degree, isolated buildings, and connected
+components from the loaded adjacency list.

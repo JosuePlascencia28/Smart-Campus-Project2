@@ -1,0 +1,61 @@
+Smart Campus Navigation and Facility Analytics - Test Results
+
+Environment
+-----------
+Compiler: g++ available in the development environment
+Build command: g++ -std=c++17 -Wall -Wextra -pedantic src/*.cpp -Iinclude
+Automated command: bash tests/run_tests.sh
+Result: PASS - 13 integration test groups
+
+Coverage and observed results
+-----------------------------
+1. Sample load, display, ID lookup, connected BFS, isolated BFS, unknown BFS:
+   PASS. Four sample files loaded in order; 7 buildings, 6 connections,
+   10 facilities, and 7 departments accepted. BFS from Library reaches 6/7;
+   BFS from Observatory reaches only Observatory; unknown start is rejected.
+2. ID searches:
+   PASS. Lowercase f001 found; F999 reported not found; malformed ID rejected.
+3. Shortest path:
+   PASS. Library to Gym returned Library, Student Union, Gym (2 connections);
+   same start/destination returned one building and 0 connections; unknown
+   start and unknown destination were identified.
+4. Equal-length path selection:
+   PASS. The sample and testdata/tie-path both select Student Union first,
+   matching neighbor insertion order.
+5. Hash collisions and duplicate ID:
+   PASS. testdata/collision produced one collision for F000 and F038. The
+   later lowercase duplicate f000 was rejected; the diagnostic remained one.
+6. Facility searches and category report:
+   PASS. Duplicate facility names return both records; case-insensitive
+   category search returns both collision-fixture records; no-match search
+   reports zero; categories differing only by case are grouped with the first
+   accepted spelling and correct percentages.
+7. Tree operations:
+   PASS. Root, non-root, missing, duplicate, and unknown-parent cases were
+   exercised. Preorder, postorder, and level-order traversals matched
+   insertion order. Sample statistics: 7 departments, 4 leaves, height 2.
+8. Empty-tree and root-only behavior:
+   PASS. An empty tree accepts a root without prompting for a parent; root-only
+   statistics report 1 department, 1 leaf, height 0.
+9. Disconnected graph and reports:
+   PASS. BFS reachability counts and no-path result were correct. Connectivity
+   reporting identified two components and the isolated building. The tie
+   fixture reported all four buildings tied at degree 2.
+10. Menu recovery and blank names:
+    PASS. Blank, nonnumeric, and out-of-range menu input recover to the menu.
+    Blank facility, category, building, and department names are rejected.
+11. Malformed input and file normalization:
+    PASS. CRLF lines, whitespace, comments, '#' in a name, lowercase IDs,
+    duplicate buildings/facilities/departments, reversed/self/unknown
+    connections, unknown buildings/parents, missing fields, and extra fields
+    were exercised and diagnosed.
+12. Empty input files:
+    PASS. All operations on empty files returned clear empty-state results
+    without crashing.
+13. Missing input files:
+    PASS. Missing-file errors and zero-record summaries were printed; the
+    program continued to the menu without crashing.
+
+The test script compiles the program on every run and fails immediately if an
+expected output is absent. It does not substitute for validation on the
+instructor's CELL machines.

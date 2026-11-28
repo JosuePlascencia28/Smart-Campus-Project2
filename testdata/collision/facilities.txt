@@ -1,0 +1,3 @@
+F000|Room #2|Library|Classroom
+F038|Room #2|Library|classroom
+f000|Duplicate ID|Library|Classroom

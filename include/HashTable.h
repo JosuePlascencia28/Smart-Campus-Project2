@@ -5,6 +5,8 @@
 #include "CampusGraph.h"
 using namespace std;
 
+// Purpose: public interface for facility records and ID hash-table operations.
+// Author: Smart Campus project team.
 // stores information about a campus facility
 struct Facility {
     string id;
@@ -31,6 +33,9 @@ public:
     bool validID(string id); 
     void loadFacilities(string filename, CampusGraph &campus);
     void showFacilities();
+    void searchByName(string name);
+    void searchByCategory(string category);
+    void showCategoryReport();
 
 };
 
