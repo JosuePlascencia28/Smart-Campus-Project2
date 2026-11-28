@@ -8,36 +8,36 @@ No personal reflections or teammate review are fabricated here.
 For each of the three team members, complete:
 
 Name:
-Modules owned:
+Modules owned: 
 Shared work:
 Reflection (3-5 sentences, written by the member; include what they built,
-what they reviewed, and one bug they found and fixed):
+what they reviewed, and one bug they found and fixed): 
 
 Member 1
 --------
-Name:
-Modules owned:
-Shared work:
-Reflection:
+Name:Josue Plascencia
+Modules owned:Part C - Department tree, traversals, department statistics, and memory management
+Shared work:Helped set up the GitHub repository, organize the project files, and connect the different modules to the main menu.
+Reflection:I worked on the department tree and its different traversal methods, also learned how departments are connected and how they calculate the height of a tree. the project helped me better my understanding on trees.
 
 Member 2
 --------
-Name:
-Modules owned:
-Shared work:
-Reflection:
+Name: Rahul Kumar Chaudhary
+Modules owned:Part A - Facilities, hash table, facility searches, and category report.
+Shared work: Helped update the README and project documentation and contributed to the facility module.
+Reflection:I worked on the hash table and different ways to search for facilities. I learned how hash collisions are handled and how to organize facility information.
 
 Member 3
 --------
-Name:
-Modules owned:
-Shared work:
-Reflection:
+Name: Ayush Magar
+Modules owned:Part B - Campus Graph, BFS, shortest path, and connectivity report.
+Shared work:Helped integrate the final features, improve input validation, create test cases, and update the project documentation.
+Reflection:I worked on the campus graph and finding the shortest path between buildings. I learned how BFS and adjacency lists work together.
 
 Documented teammate code review
 -------------------------------
-Reviewer:
-Author/module reviewed:
-Date:
-Review findings:
-Changes made in response:
+Reviewer: Josue Plascencia 
+Author/module reviewed:  Ayush Magar - Final menu 
+Date: November 27, 2026
+Review findings:The final menu includes all the required features. However, the exit option uses 0 instead of 18, which needs to be checked against the project instructions.
+Changes made in response: Pending confirmation of the correct exit option.
