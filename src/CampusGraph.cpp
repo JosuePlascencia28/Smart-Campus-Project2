@@ -1,7 +1,7 @@
 #include "../include/CampusGraph.h"
 #include <cctype>
 #include <fstream>
-
+#include <queue>
 // Purpose: load, validate, and query the campus building graph.
 // Author: Smart Campus project team.
 namespace {
